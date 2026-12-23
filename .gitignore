@@ -1,0 +1,10 @@
+/bin/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+*.test
+*.prof
+*.db
+*.db-wal
+*.db-shm
