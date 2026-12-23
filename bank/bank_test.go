@@ -15,7 +15,8 @@ func TestOnlyPaymentsHonourTheKey(t *testing.T) {
 	if _, err := b.Pay(Request{Key: "r/pay", Cents: 101}); !errors.Is(err, ErrKeyReused) {
 		t.Fatalf("another amount under the same key: %v", err)
 	}
-	if b.Letter(Request{Key: "r/mail"}).Receipt == b.Letter(Request{Key: "r/mail"}).Receipt {
+	one, two := b.Letter(Request{Key: "r/mail"}), b.Letter(Request{Key: "r/mail"})
+	if one.Receipt == two.Receipt {
 		t.Fatal("two letters are one")
 	}
 }

@@ -119,6 +119,10 @@ func simulate(seed uint64, crashAt int, f faults, dir string) (result Result) {
 	w.open()
 	w.plan()
 	w.loop()
+	if !w.up { // It crashed after the last run was over.
+		w.open()
+	}
+	w.compareAll()
 	w.finish()
 	return result
 }
@@ -214,6 +218,7 @@ func (w *world) call(c command) bool {
 	w.stats.Commands++
 
 	var got string
+	before := w.boundaries
 	place := w.transaction(func(tx *store.Tx) {
 		if together {
 			tx.Expire(now, 1000)
@@ -236,7 +241,9 @@ func (w *world) call(c command) bool {
 		w.after(w.between(5, 250), w.restart)
 		return false
 	}
-	w.compareAll()
+	if w.boundaries > before { // Something was written.
+		w.compareAll()
+	}
 	if w.happens(w.faults.lostAnswer) {
 		w.stats.LostAnswers++
 		return false

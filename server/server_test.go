@@ -10,6 +10,7 @@ import (
 	"path/filepath"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -112,6 +113,34 @@ func TestManyWorkersFinishManyRuns(t *testing.T) {
 		}
 	}); err != nil {
 		t.Fatal(err)
+	}
+}
+
+func TestNobodyIsAnsweredBeforeTheCommit(t *testing.T) {
+	var committed atomic.Bool
+	s, err := store.Open(filepath.Join(t.TempDir(), "w.db"), store.Options{NoSync: true, Boundary: func(place string) {
+		switch place {
+		case "before commit":
+			time.Sleep(50 * time.Millisecond) // A slow disk.
+		case "after commit":
+			committed.Store(true)
+		}
+	}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer s.Close()
+	service := server.New(s, server.Options{})
+	defer service.Close()
+	d, err := flow.Parse([]byte(diamond))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := service.Define(d); err != nil {
+		t.Fatal(err)
+	}
+	if !committed.Load() {
+		t.Fatal("the caller got an answer for something that is not stored")
 	}
 }
 

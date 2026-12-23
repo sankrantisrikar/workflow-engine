@@ -1,0 +1,1 @@
+{"setups": [{"name": "a"}, {"name": "b"}], "throughput": [{"setup": "a", "workers": 8, "per_second": 1}, {"setup": "b", "workers": 8, "per_second": 2}]}

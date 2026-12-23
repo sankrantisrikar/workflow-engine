@@ -206,3 +206,20 @@ func TestCheckIndexFindsAWrongRow(t *testing.T) {
 		}
 	}
 }
+
+// A refused result can still be the first thing that notices an expired lease.
+func TestARefusedCommandStoresTheExpiredAttempt(t *testing.T) {
+	s := open(t, filepath.Join(t.TempDir(), "w.db"))
+	define(t, s, twoSteps)
+	start(t, s, "r", 0)
+	job := claim(t, s, "w", 0, "a")
+	err := do(t, s, func(tx *Tx) error { return tx.Complete(job.Lease(), nil, lease) })
+	if !errors.Is(err, engine.ErrLeaseLost) {
+		t.Fatalf("got %v", err)
+	}
+	var history []engine.Event
+	must(t, s, func(tx *Tx) (err error) { history, err = tx.History("r"); return err })
+	if last := history[len(history)-1]; last.Kind != engine.AttemptFailed || last.Reason != engine.ReasonLease {
+		t.Fatalf("the last event is %+v", last)
+	}
+}

@@ -21,7 +21,7 @@ const usage = `workflow <command> [flags]
 
 func main() {
 	commands := map[string]func([]string) error{
-		"demo": runDemo, "serve": runServe, "worker": runWorker, "check": runCheck, "sim": runSim, "bench": runBench,
+		"demo": runDemo, "serve": runServe, "worker": runWorker, "check": runCheck, "sim": runSim, "bench": runBench, "batch": runBatch,
 	}
 	if len(os.Args) < 2 || commands[os.Args[1]] == nil {
 		fmt.Fprint(os.Stderr, usage)

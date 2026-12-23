@@ -98,17 +98,17 @@ func (s *Store) Update(commands func(*Tx)) (readied int, err error) {
 	if err != nil {
 		return 0, fmt.Errorf("%w: %w", ErrDatabase, err)
 	}
-	defer tx.Rollback() // Does nothing after a commit.
 	t := &Tx{tx: tx, store: s}
+	defer func() { t.tx.Rollback() }() // Does nothing after a commit.
 	commands(t)
 	if t.broken != nil {
 		return 0, t.broken
 	}
 	if !t.wrote {
-		return 0, tx.Commit()
+		return 0, t.tx.Commit()
 	}
 	s.boundary("before commit")
-	if err := tx.Commit(); err != nil {
+	if err := t.tx.Commit(); err != nil {
 		return 0, fmt.Errorf("%w: %w", ErrDatabase, err)
 	}
 	s.boundary("after commit")

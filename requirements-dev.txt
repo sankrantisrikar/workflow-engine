@@ -1,0 +1,4 @@
+imageio-ffmpeg==0.8.2
+playwright==1.66.1
+pytest==9.0.2
+ruff==0.14.10

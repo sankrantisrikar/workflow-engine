@@ -1,0 +1,281 @@
+{
+  "meta": {
+    "date": "2026-12-23T23:14:41Z",
+    "commit": "2f3d94b",
+    "uncommitted_changes": true,
+    "cpu": "Apple M4",
+    "cores": 10,
+    "os": "darwin/arm64",
+    "go": "go1.27.5",
+    "load_average": "2.99 3.34 3.74"
+  },
+  "max_seeds": 3000,
+  "control": {
+    "name": "control: unchanged code",
+    "file": "",
+    "caught_by_simulator": false,
+    "runs": 3762,
+    "caught_by_unit_tests": false,
+    "seconds": 78.347683083
+  },
+  "mutants": [
+    {
+      "name": "an old token is accepted",
+      "file": "engine/decide.go",
+      "caught_by_simulator": true,
+      "seed": 1,
+      "rule": "the answer is what the model says",
+      "runs": 5,
+      "caught_by_unit_tests": true,
+      "seconds": 2.164222625
+    },
+    {
+      "name": "every lease has the same token",
+      "file": "engine/state.go",
+      "caught_by_simulator": true,
+      "seed": 1,
+      "rule": "each new lease has a higher token",
+      "runs": 3,
+      "caught_by_unit_tests": true,
+      "seconds": 1.990101917
+    },
+    {
+      "name": "a late result is accepted until somebody looks",
+      "file": "engine/decide.go",
+      "caught_by_simulator": true,
+      "seed": 66,
+      "rule": "the state is what the model says",
+      "runs": 71,
+      "caught_by_unit_tests": true,
+      "seconds": 3.254659416
+    },
+    {
+      "name": "a repeated result is refused",
+      "file": "engine/decide.go",
+      "caught_by_simulator": true,
+      "seed": 1,
+      "rule": "the answer is what the model says",
+      "runs": 3,
+      "caught_by_unit_tests": true,
+      "seconds": 2.101532125
+    },
+    {
+      "name": "an old worker is told that its result counted",
+      "file": "engine/decide.go",
+      "caught_by_simulator": true,
+      "seed": 1,
+      "rule": "the answer is what the model says",
+      "runs": 5,
+      "caught_by_unit_tests": true,
+      "seconds": 2.174356709
+    },
+    {
+      "name": "a lease lasts one moment too long",
+      "file": "engine/decide.go",
+      "caught_by_simulator": true,
+      "seed": 9,
+      "rule": "the answer is what the model says",
+      "runs": 11,
+      "caught_by_unit_tests": true,
+      "seconds": 2.21199325
+    },
+    {
+      "name": "extending a lease passes the timeout",
+      "file": "engine/decide.go",
+      "caught_by_simulator": true,
+      "seed": 1,
+      "rule": "the state is what the model says",
+      "runs": 3,
+      "caught_by_unit_tests": true,
+      "seconds": 1.992350041
+    },
+    {
+      "name": "a lost lease is not retried at once",
+      "file": "engine/decide.go",
+      "caught_by_simulator": true,
+      "seed": 1,
+      "rule": "the state is what the model says",
+      "runs": 3,
+      "caught_by_unit_tests": true,
+      "seconds": 2.226589208
+    },
+    {
+      "name": "errors are retried without a delay",
+      "file": "engine/decide.go",
+      "caught_by_simulator": true,
+      "seed": 2,
+      "rule": "the state is what the model says",
+      "runs": 3,
+      "caught_by_unit_tests": true,
+      "seconds": 2.041253708
+    },
+    {
+      "name": "one attempt more than the limit",
+      "file": "engine/decide.go",
+      "caught_by_simulator": true,
+      "seed": 3,
+      "rule": "the state is what the model says",
+      "runs": 5,
+      "caught_by_unit_tests": true,
+      "seconds": 2.065824542
+    },
+    {
+      "name": "retries never stop",
+      "file": "engine/decide.go",
+      "caught_by_simulator": true,
+      "seed": 3,
+      "rule": "the state is what the model says",
+      "runs": 5,
+      "caught_by_unit_tests": true,
+      "seconds": 2.092968625
+    },
+    {
+      "name": "a permanent error is retried",
+      "file": "engine/decide.go",
+      "caught_by_simulator": true,
+      "seed": 16,
+      "rule": "the state is what the model says",
+      "runs": 17,
+      "caught_by_unit_tests": true,
+      "seconds": 2.333908083
+    },
+    {
+      "name": "a retry starts before its delay is over",
+      "file": "engine/decide.go",
+      "caught_by_simulator": false,
+      "runs": 3762,
+      "caught_by_unit_tests": true,
+      "seconds": 77.7579025
+    },
+    {
+      "name": "time can go back inside a run",
+      "file": "engine/decide.go",
+      "caught_by_simulator": true,
+      "seed": 60,
+      "rule": "the history keeps every promise",
+      "runs": 62,
+      "caught_by_unit_tests": true,
+      "seconds": 3.070388458
+    },
+    {
+      "name": "a cancelled run keeps its tasks",
+      "file": "engine/state.go",
+      "caught_by_simulator": true,
+      "seed": 7,
+      "rule": "the state is what the model says",
+      "runs": 8,
+      "caught_by_unit_tests": true,
+      "seconds": 3.6881586669999997
+    },
+    {
+      "name": "a failed run keeps its tasks",
+      "file": "engine/state.go",
+      "caught_by_simulator": true,
+      "seed": 6,
+      "rule": "the state is what the model says",
+      "runs": 8,
+      "caught_by_unit_tests": true,
+      "seconds": 2.27613725
+    },
+    {
+      "name": "a task starts while one of its needs still runs",
+      "file": "engine/state.go",
+      "caught_by_simulator": true,
+      "seed": 2,
+      "rule": "the state is what the model says",
+      "runs": 3,
+      "caught_by_unit_tests": true,
+      "seconds": 2.203197458
+    },
+    {
+      "name": "the idempotency key changes with each attempt",
+      "file": "store/commands.go",
+      "caught_by_simulator": true,
+      "seed": 1,
+      "rule": "one payment per task",
+      "runs": 4,
+      "caught_by_unit_tests": true,
+      "seconds": 2.20698325
+    },
+    {
+      "name": "events and lookup table in two transactions",
+      "file": "store/commands.go",
+      "caught_by_simulator": true,
+      "rule": "the database accepts every write",
+      "runs": 3,
+      "caught_by_unit_tests": true,
+      "seconds": 61.797729208
+    },
+    {
+      "name": "finished tasks stay in the lookup table",
+      "file": "store/commands.go",
+      "caught_by_simulator": true,
+      "rule": "the lookup tables match the history",
+      "runs": 3,
+      "caught_by_unit_tests": true,
+      "seconds": 2.817071875
+    },
+    {
+      "name": "a refused command forgets the expired attempt",
+      "file": "store/commands.go",
+      "caught_by_simulator": true,
+      "seed": 3,
+      "rule": "the state is what the model says",
+      "runs": 5,
+      "caught_by_unit_tests": false,
+      "seconds": 2.353548875
+    },
+    {
+      "name": "the newest task goes first",
+      "file": "store/commands.go",
+      "caught_by_simulator": true,
+      "seed": 1,
+      "rule": "the answer is what the model says",
+      "runs": 3,
+      "caught_by_unit_tests": true,
+      "seconds": 2.326433542
+    },
+    {
+      "name": "a run continues with the newest version",
+      "file": "store/store.go",
+      "caught_by_simulator": true,
+      "seed": 7,
+      "rule": "every history can be replayed",
+      "runs": 8,
+      "caught_by_unit_tests": true,
+      "seconds": 2.356195042
+    },
+    {
+      "name": "nobody looks for expired leases",
+      "file": "server/service.go",
+      "caught_by_simulator": false,
+      "runs": 3762,
+      "caught_by_unit_tests": true,
+      "seconds": 79.612627917
+    },
+    {
+      "name": "a waiting worker is not woken",
+      "file": "server/service.go",
+      "caught_by_simulator": false,
+      "runs": 3762,
+      "caught_by_unit_tests": true,
+      "seconds": 74.979266958
+    },
+    {
+      "name": "a lost lease does not stop the handler",
+      "file": "worker/worker.go",
+      "caught_by_simulator": false,
+      "runs": 3762,
+      "caught_by_unit_tests": true,
+      "seconds": 64.132956125
+    },
+    {
+      "name": "a result is sent only once",
+      "file": "worker/worker.go",
+      "caught_by_simulator": false,
+      "runs": 3762,
+      "caught_by_unit_tests": true,
+      "seconds": 71.850219584
+    }
+  ]
+}
