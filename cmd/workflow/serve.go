@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"net"
 	"net/http"
+	"os"
 	"os/signal"
 	"syscall"
 	"time"
@@ -84,6 +85,9 @@ func runCheck(args []string) error {
 	flags := flag.NewFlagSet("check", flag.ExitOnError)
 	path := flags.String("db", "workflow.db", "database file")
 	flags.Parse(args)
+	if _, err := os.Stat(*path); err != nil { // Open would create an empty file.
+		return err
+	}
 	s, err := store.Open(*path, store.Options{})
 	if err != nil {
 		return err
