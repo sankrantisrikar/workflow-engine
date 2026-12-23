@@ -21,7 +21,7 @@ const (
 type StartRequest struct {
 	ID       string          `json:"id"`
 	Workflow string          `json:"workflow"`
-	Version  int             `json:"version"` // 0: the newest.
+	Version  int             `json:"version"` // 0: the highest.
 	Input    json.RawMessage `json:"input"`
 }
 

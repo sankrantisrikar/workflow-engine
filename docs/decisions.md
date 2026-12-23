@@ -46,7 +46,7 @@ A worker can charge a card and die before it reports that. Nobody can tell this 
 
 ## 6. Versions
 
-A definition is a name, a version and a graph of tasks. A stored version cannot be changed, only a new one added. The first event of a run names its version, and the run keeps it to the end. The version is also sent to the worker. The engine does not version the worker's own code: two versions that need different code must use different task kinds.
+A definition is a name, a version and a graph of tasks. A stored version cannot be changed, only a new one added. The first event of a run names its version, and the run keeps it to the end. A start without a version uses the highest number. The version is also sent to the worker. The engine does not version the worker's own code: two versions that need different code must use different task kinds.
 
 ## 7. One writer, shared syncs
 
@@ -74,6 +74,7 @@ A plain in-memory runner: the same graphs, a queue and goroutines, nothing store
 - **A worker stops repeating its report after the timeout of the attempt.** The server would refuse it anyway.
 - **Refused messages are not in the history.** They change nothing, and a broken worker could fill the disk with them. The server keeps the last 50 in memory for the page.
 - **The payment test in the simulator counts by task and not by key.** Counting by key would always give one, even if the engine changed the key between attempts.
+- **"The newest version" was not clear.** In 12 of about 12,000 simulated runs the model and the engine disagreed. The request for version 1 had got no answer, was repeated, and arrived after version 2. The model took the version that was stored last, the engine the highest number. The highest number is the better rule, so the model was wrong and was corrected. The first 3,000 seeds had not shown this.
 - **Short work is faster without this engine,** even with a crash in the middle (`docs/benchmarks.md`, section 6). This result stays in the README.
 
 ## Out of scope

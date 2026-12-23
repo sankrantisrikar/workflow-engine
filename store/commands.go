@@ -62,7 +62,7 @@ func (t *Tx) Define(d flow.Definition) error {
 }
 
 // Start begins a run. The caller chooses the ID, so a repeated request finds the first run
-// instead of starting a second one. Version 0 means the newest.
+// instead of starting a second one. Version 0 means the highest.
 func (t *Tx) Start(id, workflow string, version int, input json.RawMessage, now int64) error {
 	if !flow.ValidName(id) {
 		return fmt.Errorf("run name %q must be 1 to 64 letters, digits, - or _", id)

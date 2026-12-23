@@ -12,7 +12,7 @@ import (
 // same commands to both and compares after each one.
 type model struct {
 	lease    int64
-	versions []flow.Definition // Of the one workflow in the simulation, oldest first.
+	versions []flow.Definition // Of the one workflow in the simulation.
 	runs     []*modelRun       // Sorted by ID.
 }
 
@@ -54,6 +54,12 @@ func (m *model) defineOnce(d flow.Definition) string {
 	return accepted
 }
 
+// newest is the highest version number. That is not always the one that was stored last: a
+// request that got no answer is repeated and can arrive after a later version.
+func (m *model) newest() flow.Definition {
+	return slices.MaxFunc(m.versions, func(a, b flow.Definition) int { return a.Version - b.Version })
+}
+
 func (m *model) run(id string) *modelRun {
 	for _, r := range m.runs {
 		if r.id == id {
@@ -67,7 +73,7 @@ func (m *model) start(id string, now int64) string {
 	if m.run(id) != nil {
 		return accepted
 	}
-	r := &modelRun{id: id, def: m.versions[len(m.versions)-1], status: "running", last: now, tasks: map[string]*modelTask{}}
+	r := &modelRun{id: id, def: m.newest(), status: "running", last: now, tasks: map[string]*modelTask{}}
 	for _, spec := range r.def.Tasks {
 		r.tasks[spec.ID] = &modelTask{spec: spec, status: "waiting"}
 	}

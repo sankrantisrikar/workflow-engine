@@ -193,7 +193,7 @@ func (t *Tx) Load(run string) (*engine.Run, error) {
 	return r, nil
 }
 
-// Definition returns one version, or the newest one if version is 0.
+// Definition returns one version, or the one with the highest number if version is 0.
 func (t *Tx) Definition(name string, version int) (flow.Definition, error) {
 	if version == 0 {
 		err := t.query(func(scan func(...any) error) error { return scan(&version) },
