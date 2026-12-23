@@ -26,13 +26,17 @@ var ErrNotFound = errors.New("not found")
 // ErrConflict means that the name is taken by something different.
 var ErrConflict = errors.New("already exists with different content")
 
+// ErrDatabase means that the database refused. Nothing was stored, and the same command may
+// work later.
+var ErrDatabase = errors.New("database error")
+
 // Options change how the file is written.
 type Options struct {
 	// NoSync skips the wait for the disk. Commits then survive a killed process, but not a
 	// power cut. Used by tests and as a step in the benchmark.
 	NoSync bool
-	// Boundary is called before every write statement and around every commit. The
-	// simulation crashes the server there.
+	// Boundary is called before every write statement and around every commit that has
+	// something to store. The simulation crashes the server there.
 	Boundary func(place string)
 }
 
@@ -80,6 +84,7 @@ type Tx struct {
 	tx     *sql.Tx
 	store  *Store
 	broken error
+	wrote  bool
 	// Readied counts tasks that became ready. The server wakes that many workers.
 	Readied int
 }
@@ -91,7 +96,7 @@ type Tx struct {
 func (s *Store) Update(commands func(*Tx)) (readied int, err error) {
 	tx, err := s.db.BeginTx(context.Background(), nil)
 	if err != nil {
-		return 0, err
+		return 0, fmt.Errorf("%w: %w", ErrDatabase, err)
 	}
 	defer tx.Rollback() // Does nothing after a commit.
 	t := &Tx{tx: tx, store: s}
@@ -99,9 +104,12 @@ func (s *Store) Update(commands func(*Tx)) (readied int, err error) {
 	if t.broken != nil {
 		return 0, t.broken
 	}
+	if !t.wrote {
+		return 0, tx.Commit()
+	}
 	s.boundary("before commit")
 	if err := tx.Commit(); err != nil {
-		return 0, err
+		return 0, fmt.Errorf("%w: %w", ErrDatabase, err)
 	}
 	s.boundary("after commit")
 	return t.Readied, nil
@@ -109,7 +117,7 @@ func (s *Store) Update(commands func(*Tx)) (readied int, err error) {
 
 func (t *Tx) fail(err error) error {
 	if t.broken == nil {
-		t.broken = err
+		t.broken = fmt.Errorf("%w: %w", ErrDatabase, err)
 	}
 	return t.broken
 }
@@ -118,6 +126,7 @@ func (t *Tx) write(place, statement string, args ...any) error {
 	if t.broken != nil {
 		return t.broken
 	}
+	t.wrote = true
 	t.store.boundary(place)
 	if _, err := t.tx.Exec(statement, args...); err != nil {
 		return t.fail(fmt.Errorf("%s: %w", place, err))
