@@ -66,6 +66,16 @@ A commit waits for the disk. If every command did that alone, the disk would lim
 
 A plain in-memory runner: the same graphs, a queue and goroutines, nothing stored. It shows what durability costs. Steps in between (no HTTP, no disk sync) show where the cost comes from.
 
+## 10. Added while building
+
+- **A lost answer to a claim costs one attempt.** The task has a lease, but no worker knows it. It waits until the lease ends. A request number for claims would avoid that, but it is one more thing to store for a rare case.
+- **Waiting workers.** A worker that finds nothing leaves its request open, and the server answers when a task becomes ready. It queues first and looks second, so a task that becomes ready in between is not missed. A look every 50 ms covers everything else.
+- **A worker reports its result even if it believes that the lease is lost.** Only the server decides. This makes the worker simple, and the refusal is visible in the demo.
+- **A worker stops repeating its report after the timeout of the attempt.** The server would refuse it anyway.
+- **Refused messages are not in the history.** They change nothing, and a broken worker could fill the disk with them. The server keeps the last 50 in memory for the page.
+- **The payment test in the simulator counts by task and not by key.** Counting by key would always give one, even if the engine changed the key between attempts.
+- **Short work is faster without this engine,** even with a crash in the middle (`docs/benchmarks.md`, section 6). This result stays in the README.
+
 ## Out of scope
 
 Several storage nodes, compensation, timers and signals inside workflows, child workflows, loops, a user login. The API has no authentication, so it listens on the local machine only by default.

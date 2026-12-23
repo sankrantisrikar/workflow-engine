@@ -97,7 +97,7 @@ func run(check bool) error {
 		}
 	}
 	blocks := map[string]string{
-		"sim": simTable(s), "effects": effects(s), "mutation": mutationTable(m), "mutation-summary": mutationSummary(m),
+		"sim": simTable(s), "sim-short": simShort(s), "effects": effects(s), "mutation": mutationTable(m), "mutation-summary": mutationSummary(m),
 		"throughput": throughput(b), "delay": delay(b), "costs": costs(b), "recovery": recovery(b), "batch": batch(b), "machine": machineLine(b),
 	}
 	for _, path := range []string{"README.md", "docs/benchmarks.md"} {
@@ -179,6 +179,14 @@ func simTable(s simulation) string {
 	return table([]string{"Measure", "Random faults", "One crash at each write"}, rows) +
 		fmt.Sprintf("\n\nAll simulated. The second column uses %d scenarios and one run for each place where the server can die. It took %.0f s with 3 workers. %s",
 			s.Scenarios, s.Seconds, s.Meta)
+}
+
+func simShort(s simulation) string {
+	row := func(name string, x summary) []string {
+		return []string{name, count(x.Runs), count(sum(x.Total.ServerCrashes)), count(x.Total.WorkerCrashes + x.Total.Pauses), count(len(x.Failures))}
+	}
+	return table([]string{"Simulated", "Runs", "Server crashes", "Worker crashes and pauses", "Broken rules"}, [][]string{
+		row("Random faults", s.Random), row("The server dies once, at each possible write or commit", s.Boundary)})
 }
 
 func sum(counts map[string]int) (n int) {
