@@ -66,7 +66,7 @@ const lateResult = (s, run) => s.refusals.find((r) => r.lease.run === run.id && 
 const STEPS = [
   {
     title: () => "An order is a graph of tasks",
-    text: () => "Two tasks can start together. The payment waits for both. Three workers do the tasks, one server gives them out. Each of them is a separate process.",
+    text: () => "Two tasks can start together. The payment waits for both. Three workers do the tasks, one server gives them out. " + (REPLAY ? "In the recorded run, each of them was a separate process." : "Each of them is a separate process."),
     done: () => true,
     action: "guide-start", button: () => "Start an order",
   },
@@ -118,7 +118,7 @@ const STEPS = [
   },
   {
     title: () => "How this was checked",
-    text: () => "These three orders prove little. The numbers at the end of the page come from thousands of simulated runs with crashes at every write, from deliberate bugs, and from real kills. The cost of storing everything is there too.",
+    text: () => "These three orders prove little. The numbers below come from thousands of simulated runs with crashes at every write, from deliberate bugs, and from real kills. The cost of storing everything is there too.",
     done: () => true,
     button: () => "Start again",
   },
@@ -134,12 +134,14 @@ function drawGuide() {
   setText("step-count", `Step ${view.step + 1} of ${STEPS.length}`);
   setText("step-title", step.title());
   setText("step-text", waiting ? "The order is starting." : step.text(s, run));
-  setText("next", step.button(s, run));
+  const label = step.button(s, run);
+  setText("next", REPLAY && step.action ? `Play: ${label[0].toLowerCase()}${label.slice(1)}` : label);
   $("next").disabled = view.busy || waiting || !step.done(s, run);
   $("back").disabled = view.busy || view.step === 0;
   // On a narrow page the payments move up, next to the text that talks about them.
   const outside = typeof step.outside === "function" ? !waiting && step.outside(s, run) : Boolean(step.outside);
   document.body.classList.toggle("outside-first", outside);
+  document.body.classList.toggle("facts-first", view.step === STEPS.length - 1);
 }
 
 async function next() {

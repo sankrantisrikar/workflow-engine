@@ -59,4 +59,5 @@ Workers already can be anywhere that reaches the server, after adding a login. F
 
 ## Resume bullets
 
-BULLETS
+- Built a durable workflow engine in Go with an append-only event history, leases with fencing tokens, versioned task graphs and bounded retries. Compared it with a separate model in 12,341 simulated runs, including a server crash at each of 2,341 write and commit points, with no broken rule.
+- Showed recovery with SIGKILL and SIGSTOP on real processes: one payment despite repeated attempts, and a median of 0.9 s until another worker takes over with a 1 s lease. Measured the cost of durability against an in-memory runner and raised throughput from about 110 to 2,600 tasks per second by sharing disk syncs between 64 workers.

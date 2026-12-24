@@ -46,16 +46,30 @@ Storage is on one machine, with many workers. Agreement between several machines
 **Correctness (simulated faults).** The real decision and database code ran on a virtual clock and was compared with a small separate model after every change:
 
 <!-- begin:sim-short -->
+| Simulated | Runs | Server crashes | Worker crashes and pauses | Broken rules |
+|---|---|---|---|---|
+| Random faults | 10,000 | 11,000 | 72,636 | 0 |
+| The server dies once, at each possible write or commit | 2,341 | 2,341 | 0 | 0 |
 <!-- end -->
 
 **Both halves of the guarantee**, from the same simulated runs with random faults:
 
 <!-- begin:effects -->
+| Outside effect | Tasks that made it | Asked for more than once | Happened more than once |
+|---|---|---|---|
+| Payment, honours the key | 64,685 | 14,108 (21.8%) | 0 (0.0%) |
+| Letter, no key | 64,685 | 14,108 (21.8%) | 14,108 (21.8%) |
 <!-- end -->
 
 **What durability costs.** Tasks that do nothing, on one Mac. Median of 5 repeats (lowest to highest):
 
 <!-- begin:costs -->
+| Setup | Tasks/s, 8 workers | Tasks/s, 64 workers | Delay to the next task, p50 ms |
+|---|---|---|---|
+| Plain runner in memory | 2,948,747 (2,591,660 to 3,190,574) | 2,607,760 (2,463,800 to 2,917,847) | 0.0004 (0.0003 to 0.0004) |
+| Engine, no disk sync, no HTTP | 12,304 (12,079 to 13,376) | 14,375 (13,849 to 15,673) | 0.13 (0.13 to 0.16) |
+| Engine, disk sync, no HTTP | 463 (428 to 512) | 2,787 (2,768 to 3,380) | 8.81 (7.88 to 9.00) |
+| Engine, disk sync, HTTP (as shipped) | 430 (410 to 521) | 2,592 (2,443 to 2,846) | 9.01 (7.97 to 9.03) |
 <!-- end -->
 
 - Nearly all of the delay is waiting for the disk, twice per task: for the result and for the next lease. HTTP adds little.
@@ -65,11 +79,23 @@ Storage is on one machine, with many workers. Agreement between several machines
 **Recovery**, with real processes killed by SIGKILL:
 
 <!-- begin:recovery -->
+| SIGKILL to a real process | Kills | ms |
+|---|---|---|
+| Busy worker killed, until the next attempt starts | 20 | 882 (702 to 1,045) |
+| Server killed and restarted, 0 open runs, until a task is given out | 10 | 13 (11 to 16) |
+| Server killed and restarted, 1,000 open runs, until a task is given out | 10 | 12 (10 to 16) |
+| Server killed and restarted, 20,000 open runs, until a task is given out | 10 | 11 (9 to 11) |
+
+Lease: 1,000 ms.
 <!-- end -->
 
 **Where the plain runner wins.** A batch of short tasks (5 ms each, 8 workers), killed after half of them:
 
 <!-- begin:batch -->
+| 200 orders, killed after half of the tasks | Without a kill, ms | From restart to the end, ms | Tasks done again |
+|---|---|---|---|
+| Plain runner in memory | 861 (846 to 865) | 862 (858 to 867) | 600 (600 to 600) of 1,200 |
+| Engine, disk sync, no HTTP | 4,091 (3,960 to 4,371) | 1,660 (1,617 to 1,688) | 4 (3 to 6) of 1,200 |
 <!-- end -->
 
 The plain runner starts again from zero and is still finished sooner, because these tasks are so short. It also does every finished task again, which matters if a task is slow or charges a card.
@@ -91,6 +117,9 @@ Methods, all tables and machine details: [docs/benchmarks.md](docs/benchmarks.md
 | Deliberate bugs, after a clean control run | See below |
 
 <!-- begin:mutation-summary -->
+| Deliberate bugs | Found by the simulator | Found by the unit tests | Found by neither |
+|---|---|---|---|
+| 28 | 22 | 27 | 0 |
 <!-- end -->
 
 The simulator covers the rules and the database code. It does not contain the network server or the worker program, so bugs there can only be found by the unit tests and the process tests.

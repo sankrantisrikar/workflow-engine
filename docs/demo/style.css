@@ -152,6 +152,9 @@ td.key { font-family: var(--mono); font-size: .85rem; overflow-wrap: anywhere; }
 .facts dd { margin: 0; color: var(--soft); font-size: .92rem; }
 summary { cursor: pointer; padding: var(--s1) 0; }
 
+.facts-first .guide, .facts-first .error { order: -2; }
+.facts-first #facts-section { order: -1; }
+
 @media (max-width: 60rem) { .board { display: contents; } }
 @media (max-width: 40rem) {
   header, main { padding-left: var(--s3); padding-right: var(--s3); }
