@@ -1,0 +1,176 @@
+/* Shared tokens. Keep the names. Change --accent, --accent-ink, --font and the layout per project.
+   Meaning is fixed across projects: wait = pending, yes = allowed or passed, no = blocked or failed. */
+:root {
+  color-scheme: light dark;
+  --font: "Avenir Next", "Segoe UI", "Noto Sans", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --page: #e9edf1;
+  --sheet: #ffffff;
+  --sunk: #f4f6f8;
+  --ink: #18222e;
+  --soft: #526070;
+  --line: #cbd3dc;
+
+  --accent: #0f5563;
+  --accent-ink: #ffffff;
+
+  --wait: #8a5200;
+  --yes: #17633f;
+  --yes-wash: #e2f1e8;
+  --no: #a12a22;
+  --no-wash: #fbeae8;
+
+  /* The "this is a recording" strip looks the same in every project. */
+  --replay: #e3a63a;
+  --replay-ink: #2a1a00;
+
+  --s1: .25rem; --s2: .5rem; --s3: 1rem; --s4: 1.5rem; --s5: 2.5rem;
+  --radius: 8px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #18212b;
+    --sheet: #212c38;
+    --sunk: #1b2530;
+    --ink: #e8edf2;
+    --soft: #a7b4c2;
+    --line: #3b4957;
+    --accent: #8fd0dd;
+    --accent-ink: #0c2228;
+    --wait: #f0c06a;
+    --yes: #84d3a6;
+    --yes-wash: #1f3d30;
+    --no: #f5a59d;
+    --no-wash: #472a2a;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 400 1rem/1.5 var(--font);
+  font-variant-numeric: tabular-nums;
+}
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.replay-notice {
+  position: sticky; top: 0; z-index: 5;
+  padding: var(--s2) var(--s3);
+  background: var(--replay); color: var(--replay-ink);
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* ---- This project ---- */
+:root { --busy: #b04a12; --busy-wash: #fbeee4; }
+@media (prefers-color-scheme: dark) { :root { --busy: #f3a877; --busy-wash: #45301f; } }
+
+h1, h2, h3, p, ul, ol, dl { margin: 0; }
+h1 { font: 700 1.35rem/1.2 var(--mono); }
+h2 { font-size: 1.1rem; line-height: 1.3; }
+h3 { font-size: .95rem; margin-top: var(--s3); }
+.soft { color: var(--soft); font-size: .92rem; }
+header, main { max-width: 82rem; margin: 0 auto; padding: var(--s3) var(--s4) 0; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s1) var(--s3); }
+header p { color: var(--soft); }
+main { display: grid; gap: var(--s3); padding-bottom: var(--s5); }
+main > *, .board > * { min-width: 0; }
+section { background: var(--sheet); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s3); }
+
+button, select {
+  font: inherit; color: var(--ink); background: var(--sheet);
+  border: 1px solid var(--line); border-radius: 6px; padding: .45rem .9rem; min-height: 2.6rem;
+}
+button { cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { color: var(--soft); background: var(--sunk); cursor: not-allowed; }
+.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+
+.guide { display: flex; justify-content: space-between; align-items: center; gap: var(--s4); border-top: 5px solid var(--accent); }
+.guide p:last-child { max-width: 74ch; min-height: 3em; }
+.step { color: var(--soft); font-size: .88rem; }
+.buttons { display: flex; gap: var(--s2); flex: none; }
+.error { padding: var(--s2) var(--s3); background: var(--no-wash); color: var(--no); border-radius: var(--radius); }
+
+.board { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: var(--s3); }
+#history-section { grid-column: 2; grid-row: 1 / span 2; }
+.head { display: flex; justify-content: space-between; align-items: center; gap: var(--s2); min-height: 2.6rem; }
+.head label { color: var(--soft); font-size: .92rem; }
+.moment { color: var(--soft); font-size: .92rem; min-height: 1.5em; }
+
+/* The graph */
+#graph svg { display: block; width: 100%; height: auto; }
+.edge { stroke: var(--line); stroke-width: 2; fill: none; }
+.edge.open { stroke: var(--yes); }
+.node rect.box { fill: var(--sunk); stroke: var(--line); stroke-width: 1.5; }
+.node.waiting rect.box { stroke-dasharray: 4 4; }
+.node.ready rect.box { stroke: var(--wait); }
+.node.running rect.box { fill: var(--busy-wash); stroke: var(--busy); stroke-width: 2.5; }
+.node.done rect.box { fill: var(--yes-wash); stroke: var(--yes); }
+.node.failed rect.box { fill: var(--no-wash); stroke: var(--no); }
+.node text { fill: var(--ink); font: 400 12.5px var(--font); }
+.node text.name { font: 600 13px var(--mono); }
+.node.waiting text, .node.cancelled text { fill: var(--soft); }
+.lease-track { fill: var(--line); }
+.lease { fill: var(--busy); }
+
+.processes { list-style: none; padding: 0; margin-top: var(--s2); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s2); }
+.processes li { border: 1px solid var(--line); border-radius: 6px; padding: var(--s2); font-size: .88rem; line-height: 1.35; }
+.processes b { display: block; font-family: var(--mono); font-size: .85rem; }
+.processes .killed { background: var(--no-wash); color: var(--no); border-color: var(--no); }
+.processes .frozen { border: 2px dashed var(--wait); color: var(--wait); }
+
+/* The history */
+.history { list-style: none; padding: 0; margin-top: var(--s2); overflow-y: auto; max-height: 34rem; border-top: 1px solid var(--line); }
+.history button {
+  display: grid; grid-template-columns: 2.2ch 6.5ch minmax(0, 1fr); gap: var(--s2); width: 100%; text-align: left;
+  border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: .28rem .3rem; min-height: 0; font-size: .88rem; line-height: 1.35;
+}
+.history button:focus-visible { outline-offset: -3px; }
+.history button[aria-pressed=true] { background: var(--accent); color: var(--accent-ink); }
+.history button[aria-pressed=true] * { color: inherit; }
+.history .seq, .history .time { font-family: var(--mono); font-size: .8rem; color: var(--soft); text-align: right; padding-top: .1rem; }
+.history .bad { color: var(--no); } .history .good { color: var(--yes); } .history .dim { color: var(--soft); }
+.empty { color: var(--soft); padding: var(--s3) 0; }
+
+/* Tables */
+.scroll { overflow-x: auto; margin-top: var(--s2); }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+th { text-align: left; font-weight: 600; color: var(--soft); }
+th, td { padding: .35rem .8rem .35rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+td.key { font-family: var(--mono); font-size: .85rem; overflow-wrap: anywhere; }
+.good { color: var(--yes); } .bad { color: var(--no); }
+.refusals { list-style: none; padding: 0; font-size: .92rem; }
+.refusals li { padding: .3rem 0; border-bottom: 1px solid var(--line); }
+
+.controls { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s2); }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: var(--s3); margin: var(--s2) 0 var(--s3); }
+.facts dt { font-size: 1.35rem; font-weight: 650; }
+.facts dd { margin: 0; color: var(--soft); font-size: .92rem; }
+summary { cursor: pointer; padding: var(--s1) 0; }
+
+.facts-first .guide, .facts-first .error { order: -2; }
+.facts-first #facts-section { order: -1; }
+
+@media (max-width: 60rem) { .board { display: contents; } }
+@media (max-width: 40rem) {
+  header, main { padding-left: var(--s3); padding-right: var(--s3); }
+  .guide { flex-direction: column; align-items: stretch; gap: var(--s2); }
+  .buttons button { flex: 1; }
+  .processes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .history { max-height: 20rem; }
+  /* Each row becomes a small card, so nothing is hidden at the side. */
+  #bank-section thead { position: absolute; clip-path: inset(50%); }
+  #bank-section tr { display: grid; grid-template-columns: 1fr auto; border-bottom: 1px solid var(--line); padding: var(--s1) 0; }
+  #bank-section td { border: 0; padding: .1rem 0; }
+  #bank-section td.key, #bank-section td.result { grid-column: 1 / -1; }
+}
+@media (max-width: 60rem) {
+  .board > #history-section { grid-column: auto; grid-row: auto; }
+  /* While the guide talks about the payments, they come right after it. */
+  .outside-first .guide, .outside-first .error { order: -2; }
+  .outside-first #bank-section { order: -1; }
+}

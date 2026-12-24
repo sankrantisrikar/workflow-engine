@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mode" content="replay">
+<title>workflow-engine: kill a worker, pay once</title>
+<meta name="description" content="Multi-step jobs that finish even when the scheduler or a worker is killed halfway.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 4l8 4-8 4' fill='none' stroke='%230f5563' stroke-width='1.5'/%3E%3Ccircle cx='4' cy='4' r='2.5' fill='%230f5563'/%3E%3Ccircle cx='4' cy='12' r='2.5' fill='%230f5563'/%3E%3Ccircle cx='12' cy='8' r='2.5' fill='%23c2571a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="replay-notice" id="replay-notice" hidden></p>
+<header>
+  <h1>workflow-engine</h1>
+  <p>Runs jobs with several steps and finishes them, even when a worker or the scheduler is killed halfway.</p>
+</header>
+<main>
+  <section class="guide" aria-labelledby="step-title">
+    <div aria-live="polite">
+      <p class="step" id="step-count">Loading</p>
+      <h2 id="step-title">Loading</h2>
+      <p id="step-text">The page asks the server for the current state.</p>
+    </div>
+    <div class="buttons">
+      <button id="back" type="button" disabled>Back</button>
+      <button id="next" type="button" class="primary" disabled>Next</button>
+    </div>
+  </section>
+  <p class="error" id="error" role="alert" hidden></p>
+
+  <div class="board">
+    <section aria-labelledby="graph-title" id="graph-section">
+      <div class="head">
+        <h2 id="graph-title">No order yet</h2>
+        <label id="run-label" hidden>Order <select id="run"></select></label>
+      </div>
+      <p class="moment" id="moment"></p>
+      <div id="graph"></div>
+      <ul class="processes" id="processes" aria-label="Processes"></ul>
+    </section>
+
+  <section aria-labelledby="bank-title" id="bank-section">
+      <h2 id="bank-title">What the bank and the post office got</h2>
+      <p id="bank-text" class="soft"></p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Requests to the bank and the post office">
+        <table>
+          <thead><tr><th>Request from</th><th>Attempt</th><th>Idempotency key</th><th>Result</th></tr></thead>
+          <tbody id="bank"></tbody>
+        </table>
+      </div>
+      <h3>Refused: messages from workers that had lost their lease</h3>
+      <ul id="refusals" class="refusals"></ul>
+    </section>
+
+    <section aria-labelledby="history-title" id="history-section">
+      <div class="head">
+        <h2 id="history-title">Its history</h2>
+        <button id="now" type="button" hidden>Back to the newest</button>
+      </div>
+      <p class="soft">The only thing that is stored. Select a line to see the graph at that moment.</p>
+      <ol class="history" id="history" tabindex="-1"></ol>
+    </section>
+  </div>
+
+  <section aria-labelledby="try-title">
+    <h2 id="try-title">Break it yourself</h2>
+    <p class="soft" id="try-text">These buttons act on real processes on this computer.</p>
+    <div class="controls">
+      <button type="button" data-act="order-1">Start an order</button>
+      <button type="button" data-act="order-2">Start an order with version 2</button>
+      <button type="button" data-act="cancel">Cancel this order</button>
+      <button type="button" data-act="kill-server">Kill the server</button>
+      <button type="button" data-act="start-server">Start the server</button>
+    </div>
+    <div class="controls" id="worker-controls"></div>
+  </section>
+
+  <section aria-labelledby="facts-title" id="facts-section">
+    <h2 id="facts-title">What was checked</h2>
+    <dl class="facts" id="facts"></dl>
+    <details>
+      <summary>The deliberate bugs, and what caught them</summary>
+      <div class="scroll" tabindex="0" role="region" aria-label="Deliberate bugs">
+        <table>
+          <thead><tr><th>Bug put in on purpose</th><th>Simulator</th><th>Unit tests</th></tr></thead>
+          <tbody id="bugs"></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

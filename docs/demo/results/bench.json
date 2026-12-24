@@ -1,0 +1,827 @@
+{
+  "meta": {
+    "date": "2026-12-24T00:09:52Z",
+    "commit": "8eaeee4",
+    "uncommitted_changes": false,
+    "cpu": "Apple M4",
+    "cores": 10,
+    "os": "darwin/arm64",
+    "go": "go1.27.5",
+    "load_average": "3.07 4.06 4.47"
+  },
+  "load_average_after": "3.10 3.83 4.32",
+  "disk_sync_ms": [
+    2.916,
+    2.953,
+    3.049,
+    3.08,
+    3.09,
+    3.099,
+    3.189,
+    3.297,
+    3.386,
+    3.492,
+    3.586,
+    3.63,
+    3.634,
+    3.673,
+    3.798,
+    3.82,
+    3.824,
+    3.842,
+    3.859,
+    3.859,
+    3.865,
+    3.866,
+    3.87,
+    3.871,
+    3.873,
+    3.895,
+    3.897,
+    3.901,
+    3.905,
+    3.91,
+    3.914,
+    3.914,
+    3.948,
+    3.952,
+    3.953,
+    3.966,
+    3.99,
+    3.999,
+    4.005,
+    4.01,
+    4.025,
+    4.032,
+    4.032,
+    4.048,
+    4.071,
+    4.074,
+    4.077,
+    4.079,
+    4.082,
+    4.094,
+    4.096,
+    4.097,
+    4.097,
+    4.1,
+    4.117,
+    4.119,
+    4.119,
+    4.139,
+    4.174,
+    4.176,
+    4.19,
+    4.196,
+    4.198,
+    4.201,
+    4.222,
+    4.262,
+    4.319,
+    4.331,
+    4.384,
+    4.391,
+    4.426,
+    4.435,
+    4.457,
+    4.475,
+    4.491,
+    4.493,
+    4.501,
+    4.567,
+    4.593,
+    4.603,
+    4.644,
+    4.645,
+    4.672,
+    4.769,
+    4.778,
+    4.782,
+    4.809,
+    4.829,
+    4.836,
+    4.855,
+    4.885,
+    4.891,
+    4.896,
+    4.944,
+    4.955,
+    5.047,
+    5.099,
+    5.134,
+    5.251,
+    5.407
+  ],
+  "setups": [
+    {
+      "name": "Plain runner in memory"
+    },
+    {
+      "name": "Engine, no disk sync, no HTTP"
+    },
+    {
+      "name": "Engine, disk sync, no HTTP"
+    },
+    {
+      "name": "Engine, disk sync, HTTP (as shipped)"
+    }
+  ],
+  "throughput": [
+    {
+      "setup": "Plain runner in memory",
+      "workers": 1,
+      "tasks": 120000,
+      "seconds": 0.029111333,
+      "per_second": 4122105.985321936
+    },
+    {
+      "setup": "Plain runner in memory",
+      "workers": 8,
+      "tasks": 120000,
+      "seconds": 0.037610792,
+      "per_second": 3190573.599194614
+    },
+    {
+      "setup": "Plain runner in memory",
+      "workers": 64,
+      "tasks": 120000,
+      "seconds": 0.041126208,
+      "per_second": 2917847.4222568735
+    },
+    {
+      "setup": "Engine, no disk sync, no HTTP",
+      "workers": 1,
+      "tasks": 2400,
+      "seconds": 0.255176208,
+      "per_second": 9405.265556732467
+    },
+    {
+      "setup": "Engine, no disk sync, no HTTP",
+      "workers": 8,
+      "tasks": 3600,
+      "seconds": 0.269136959,
+      "per_second": 13376.089309235302
+    },
+    {
+      "setup": "Engine, no disk sync, no HTTP",
+      "workers": 64,
+      "tasks": 3600,
+      "seconds": 0.229695917,
+      "per_second": 15672.895047585891
+    },
+    {
+      "setup": "Engine, disk sync, no HTTP",
+      "workers": 1,
+      "tasks": 180,
+      "seconds": 1.397042375,
+      "per_second": 128.84362222727853
+    },
+    {
+      "setup": "Engine, disk sync, no HTTP",
+      "workers": 8,
+      "tasks": 600,
+      "seconds": 1.1710004999999999,
+      "per_second": 512.382360212485
+    },
+    {
+      "setup": "Engine, disk sync, no HTTP",
+      "workers": 64,
+      "tasks": 2400,
+      "seconds": 0.710128459,
+      "per_second": 3379.6702125974084
+    },
+    {
+      "setup": "Engine, disk sync, HTTP (as shipped)",
+      "workers": 1,
+      "tasks": 180,
+      "seconds": 1.6822425,
+      "per_second": 107.00003120834243
+    },
+    {
+      "setup": "Engine, disk sync, HTTP (as shipped)",
+      "workers": 8,
+      "tasks": 600,
+      "seconds": 1.465017041,
+      "per_second": 409.5515500559969
+    },
+    {
+      "setup": "Engine, disk sync, HTTP (as shipped)",
+      "workers": 64,
+      "tasks": 2400,
+      "seconds": 0.926089209,
+      "per_second": 2591.542992485079
+    },
+    {
+      "setup": "Plain runner in memory",
+      "workers": 1,
+      "tasks": 120000,
+      "seconds": 0.035085333,
+      "per_second": 3420232.6083095744
+    },
+    {
+      "setup": "Plain runner in memory",
+      "workers": 8,
+      "tasks": 120000,
+      "seconds": 0.04069525,
+      "per_second": 2948747.0896480544
+    },
+    {
+      "setup": "Plain runner in memory",
+      "workers": 64,
+      "tasks": 120000,
+      "seconds": 0.042213417,
+      "per_second": 2842698.0928835967
+    },
+    {
+      "setup": "Engine, no disk sync, no HTTP",
+      "workers": 1,
+      "tasks": 2400,
+      "seconds": 0.281762583,
+      "per_second": 8517.809477917797
+    },
+    {
+      "setup": "Engine, no disk sync, no HTTP",
+      "workers": 8,
+      "tasks": 3600,
+      "seconds": 0.292588834,
+      "per_second": 12303.955522786628
+    },
+    {
+      "setup": "Engine, no disk sync, no HTTP",
+      "workers": 64,
+      "tasks": 3600,
+      "seconds": 0.248056208,
+      "per_second": 14512.839767348214
+    },
+    {
+      "setup": "Engine, disk sync, no HTTP",
+      "workers": 1,
+      "tasks": 180,
+      "seconds": 1.445540875,
+      "per_second": 124.52086489771519
+    },
+    {
+      "setup": "Engine, disk sync, no HTTP",
+      "workers": 8,
+      "tasks": 600,
+      "seconds": 1.172841416,
+      "per_second": 511.5781143253897
+    },
+    {
+      "setup": "Engine, disk sync, no HTTP",
+      "workers": 64,
+      "tasks": 2400,
+      "seconds": 0.77390225,
+      "per_second": 3101.166846329753
+    },
+    {
+      "setup": "Engine, disk sync, HTTP (as shipped)",
+      "workers": 1,
+      "tasks": 180,
+      "seconds": 1.394782792,
+      "per_second": 129.05235211705997
+    },
+    {
+      "setup": "Engine, disk sync, HTTP (as shipped)",
+      "workers": 8,
+      "tasks": 600,
+      "seconds": 1.152363166,
+      "per_second": 520.6691932740932
+    },
+    {
+      "setup": "Engine, disk sync, HTTP (as shipped)",
+      "workers": 64,
+      "tasks": 2400,
+      "seconds": 0.956918666,
+      "per_second": 2508.0501460298615
+    },
+    {
+      "setup": "Plain runner in memory",
+      "workers": 1,
+      "tasks": 120000,
+      "seconds": 0.04733225,
+      "per_second": 2535269.2931352304
+    },
+    {
+      "setup": "Plain runner in memory",
+      "workers": 8,
+      "tasks": 120000,
+      "seconds": 0.046302375,
+      "per_second": 2591659.71507941
+    },
+    {
+      "setup": "Plain runner in memory",
+      "workers": 64,
+      "tasks": 120000,
+      "seconds": 0.046726791,
+      "per_second": 2568119.8608310167
+    },
+    {
+      "setup": "Engine, no disk sync, no HTTP",
+      "workers": 1,
+      "tasks": 2400,
+      "seconds": 0.283185125,
+      "per_second": 8475.021419292416
+    },
+    {
+      "setup": "Engine, no disk sync, no HTTP",
+      "workers": 8,
+      "tasks": 3600,
+      "seconds": 0.291736333,
+      "per_second": 12339.909681390283
+    },
+    {
+      "setup": "Engine, no disk sync, no HTTP",
+      "workers": 64,
+      "tasks": 3600,
+      "seconds": 0.250436709,
+      "per_second": 14374.889425655247
+    },
+    {
+      "setup": "Engine, disk sync, no HTTP",
+      "workers": 1,
+      "tasks": 180,
+      "seconds": 1.51695975,
+      "per_second": 118.65838892561256
+    },
+    {
+      "setup": "Engine, disk sync, no HTTP",
+      "workers": 8,
+      "tasks": 600,
+      "seconds": 1.296853708,
+      "per_second": 462.65819829849306
+    },
+    {
+      "setup": "Engine, disk sync, no HTTP",
+      "workers": 64,
+      "tasks": 2400,
+      "seconds": 0.861196791,
+      "per_second": 2786.819487812049
+    },
+    {
+      "setup": "Engine, disk sync, HTTP (as shipped)",
+      "workers": 1,
+      "tasks": 180,
+      "seconds": 1.567920166,
+      "per_second": 114.80176344641772
+    },
+    {
+      "setup": "Engine, disk sync, HTTP (as shipped)",
+      "workers": 8,
+      "tasks": 600,
+      "seconds": 1.401021625,
+      "per_second": 428.2589142762161
+    },
+    {
+      "setup": "Engine, disk sync, HTTP (as shipped)",
+      "workers": 64,
+      "tasks": 2400,
+      "seconds": 0.843408167,
+      "per_second": 2845.5972966645463
+    },
+    {
+      "setup": "Plain runner in memory",
+      "workers": 1,
+      "tasks": 120000,
+      "seconds": 0.031025875,
+      "per_second": 3867739.427171675
+    },
+    {
+      "setup": "Plain runner in memory",
+      "workers": 8,
+      "tasks": 120000,
+      "seconds": 0.038334,
+      "per_second": 3130380.3412114573
+    },
+    {
+      "setup": "Plain runner in memory",
+      "workers": 64,
+      "tasks": 120000,
+      "seconds": 0.0460165,
+      "per_second": 2607760.2599067725
+    },
+    {
+      "setup": "Engine, no disk sync, no HTTP",
+      "workers": 1,
+      "tasks": 2400,
+      "seconds": 0.290354417,
+      "per_second": 8265.7602553365
+    },
+    {
+      "setup": "Engine, no disk sync, no HTTP",
+      "workers": 8,
+      "tasks": 3600,
+      "seconds": 0.2931485,
+      "per_second": 12280.46536141239
+    },
+    {
+      "setup": "Engine, no disk sync, no HTTP",
+      "workers": 64,
+      "tasks": 3600,
+      "seconds": 0.251212791,
+      "per_second": 14330.480488949308
+    },
+    {
+      "setup": "Engine, disk sync, no HTTP",
+      "workers": 1,
+      "tasks": 180,
+      "seconds": 1.437088625,
+      "per_second": 125.25323551287592
+    },
+    {
+      "setup": "Engine, disk sync, no HTTP",
+      "workers": 8,
+      "tasks": 600,
+      "seconds": 1.362191625,
+      "per_second": 440.46666341822504
+    },
+    {
+      "setup": "Engine, disk sync, no HTTP",
+      "workers": 64,
+      "tasks": 2400,
+      "seconds": 0.86698225,
+      "per_second": 2768.2227634994833
+    },
+    {
+      "setup": "Engine, disk sync, HTTP (as shipped)",
+      "workers": 1,
+      "tasks": 180,
+      "seconds": 1.589896792,
+      "per_second": 113.21489602703721
+    },
+    {
+      "setup": "Engine, disk sync, HTTP (as shipped)",
+      "workers": 8,
+      "tasks": 600,
+      "seconds": 1.396367208,
+      "per_second": 429.6864009427526
+    },
+    {
+      "setup": "Engine, disk sync, HTTP (as shipped)",
+      "workers": 64,
+      "tasks": 2400,
+      "seconds": 0.982279708,
+      "per_second": 2443.2959170933013
+    },
+    {
+      "setup": "Plain runner in memory",
+      "workers": 1,
+      "tasks": 120000,
+      "seconds": 0.051932292,
+      "per_second": 2310701.0181641895
+    },
+    {
+      "setup": "Plain runner in memory",
+      "workers": 8,
+      "tasks": 120000,
+      "seconds": 0.046047542,
+      "per_second": 2606002.29215275
+    },
+    {
+      "setup": "Plain runner in memory",
+      "workers": 64,
+      "tasks": 120000,
+      "seconds": 0.04870525,
+      "per_second": 2463800.1036849213
+    },
+    {
+      "setup": "Engine, no disk sync, no HTTP",
+      "workers": 1,
+      "tasks": 2400,
+      "seconds": 0.2847025,
+      "per_second": 8429.85221415337
+    },
+    {
+      "setup": "Engine, no disk sync, no HTTP",
+      "workers": 8,
+      "tasks": 3600,
+      "seconds": 0.298049875,
+      "per_second": 12078.515382702308
+    },
+    {
+      "setup": "Engine, no disk sync, no HTTP",
+      "workers": 64,
+      "tasks": 3600,
+      "seconds": 0.259952667,
+      "per_second": 13848.674997437129
+    },
+    {
+      "setup": "Engine, disk sync, no HTTP",
+      "workers": 1,
+      "tasks": 180,
+      "seconds": 1.470041584,
+      "per_second": 122.44551579977617
+    },
+    {
+      "setup": "Engine, disk sync, no HTTP",
+      "workers": 8,
+      "tasks": 600,
+      "seconds": 1.400987834,
+      "per_second": 428.2692436285639
+    },
+    {
+      "setup": "Engine, disk sync, no HTTP",
+      "workers": 64,
+      "tasks": 2400,
+      "seconds": 0.862865125,
+      "per_second": 2781.4312231010613
+    },
+    {
+      "setup": "Engine, disk sync, HTTP (as shipped)",
+      "workers": 1,
+      "tasks": 180,
+      "seconds": 1.6118965840000001,
+      "per_second": 111.6696950578065
+    },
+    {
+      "setup": "Engine, disk sync, HTTP (as shipped)",
+      "workers": 8,
+      "tasks": 600,
+      "seconds": 1.3481597920000001,
+      "per_second": 445.0511011828188
+    },
+    {
+      "setup": "Engine, disk sync, HTTP (as shipped)",
+      "workers": 64,
+      "tasks": 2400,
+      "seconds": 0.879252958,
+      "per_second": 2729.589907162985
+    }
+  ],
+  "delay": [
+    {
+      "setup": "Plain runner in memory",
+      "gaps": 90,
+      "p50_ms": 0.000333,
+      "p99_ms": 0.005208
+    },
+    {
+      "setup": "Engine, no disk sync, no HTTP",
+      "gaps": 90,
+      "p50_ms": 0.13225,
+      "p99_ms": 0.361375
+    },
+    {
+      "setup": "Engine, disk sync, no HTTP",
+      "gaps": 90,
+      "p50_ms": 7.970375,
+      "p99_ms": 10.892708
+    },
+    {
+      "setup": "Engine, disk sync, HTTP (as shipped)",
+      "gaps": 90,
+      "p50_ms": 7.97125,
+      "p99_ms": 12.64975
+    },
+    {
+      "setup": "Plain runner in memory",
+      "gaps": 90,
+      "p50_ms": 0.000334,
+      "p99_ms": 0.005041
+    },
+    {
+      "setup": "Engine, no disk sync, no HTTP",
+      "gaps": 90,
+      "p50_ms": 0.12775,
+      "p99_ms": 0.392167
+    },
+    {
+      "setup": "Engine, disk sync, no HTTP",
+      "gaps": 90,
+      "p50_ms": 7.878875,
+      "p99_ms": 9.883583
+    },
+    {
+      "setup": "Engine, disk sync, HTTP (as shipped)",
+      "gaps": 90,
+      "p50_ms": 9.013709,
+      "p99_ms": 15.983875
+    },
+    {
+      "setup": "Plain runner in memory",
+      "gaps": 90,
+      "p50_ms": 0.000417,
+      "p99_ms": 0.006834
+    },
+    {
+      "setup": "Engine, no disk sync, no HTTP",
+      "gaps": 90,
+      "p50_ms": 0.133333,
+      "p99_ms": 0.363709
+    },
+    {
+      "setup": "Engine, disk sync, no HTTP",
+      "gaps": 90,
+      "p50_ms": 8.997417,
+      "p99_ms": 14.348
+    },
+    {
+      "setup": "Engine, disk sync, HTTP (as shipped)",
+      "gaps": 90,
+      "p50_ms": 9.022125,
+      "p99_ms": 10.60275
+    },
+    {
+      "setup": "Plain runner in memory",
+      "gaps": 90,
+      "p50_ms": 0.000375,
+      "p99_ms": 0.005167
+    },
+    {
+      "setup": "Engine, no disk sync, no HTTP",
+      "gaps": 90,
+      "p50_ms": 0.139166,
+      "p99_ms": 0.371333
+    },
+    {
+      "setup": "Engine, disk sync, no HTTP",
+      "gaps": 90,
+      "p50_ms": 8.917208,
+      "p99_ms": 10.996458
+    },
+    {
+      "setup": "Engine, disk sync, HTTP (as shipped)",
+      "gaps": 90,
+      "p50_ms": 8.984708,
+      "p99_ms": 10.200167
+    },
+    {
+      "setup": "Plain runner in memory",
+      "gaps": 90,
+      "p50_ms": 0.000375,
+      "p99_ms": 0.007667
+    },
+    {
+      "setup": "Engine, no disk sync, no HTTP",
+      "gaps": 90,
+      "p50_ms": 0.156375,
+      "p99_ms": 0.564333
+    },
+    {
+      "setup": "Engine, disk sync, no HTTP",
+      "gaps": 90,
+      "p50_ms": 8.812417,
+      "p99_ms": 15.121416
+    },
+    {
+      "setup": "Engine, disk sync, HTTP (as shipped)",
+      "gaps": 90,
+      "p50_ms": 9.031584,
+      "p99_ms": 15.031125
+    }
+  ],
+  "recovery": {
+    "lease_ms": 1000,
+    "worker_ms": [
+      1045,
+      993,
+      945,
+      878,
+      836,
+      786,
+      702,
+      1034,
+      976,
+      929,
+      882,
+      797,
+      779,
+      727,
+      979,
+      925,
+      899,
+      832,
+      779,
+      733
+    ],
+    "server": [
+      {
+        "open_runs": 0,
+        "ms": [
+          16.063,
+          16.193,
+          15.091,
+          13.815,
+          13.001,
+          11.29,
+          12.174,
+          12.047,
+          13.201,
+          12.011
+        ]
+      },
+      {
+        "open_runs": 1000,
+        "ms": [
+          15.678,
+          13.033,
+          12.203,
+          12.137,
+          10.986,
+          11.982,
+          10.094,
+          14.282,
+          11.086,
+          11.829
+        ]
+      },
+      {
+        "open_runs": 20000,
+        "ms": [
+          10.859,
+          10.998,
+          9.33,
+          10.06,
+          10.148,
+          10.066,
+          11.308,
+          11.02,
+          10.982,
+          10.166
+        ]
+      }
+    ],
+    "batch": [
+      {
+        "mode": "memory",
+        "tasks": 1200,
+        "without_kill_ms": 846.127,
+        "tasks_done_at_kill": 600,
+        "restart_to_finish_ms": 858.006,
+        "tasks_done_again": 600
+      },
+      {
+        "mode": "durable",
+        "tasks": 1200,
+        "without_kill_ms": 4093.038,
+        "tasks_done_at_kill": 600,
+        "restart_to_finish_ms": 1660.176,
+        "tasks_done_again": 5
+      },
+      {
+        "mode": "memory",
+        "tasks": 1200,
+        "without_kill_ms": 865.174,
+        "tasks_done_at_kill": 600,
+        "restart_to_finish_ms": 860.285,
+        "tasks_done_again": 600
+      },
+      {
+        "mode": "durable",
+        "tasks": 1200,
+        "without_kill_ms": 4370.904,
+        "tasks_done_at_kill": 601,
+        "restart_to_finish_ms": 1688.278,
+        "tasks_done_again": 3
+      },
+      {
+        "mode": "memory",
+        "tasks": 1200,
+        "without_kill_ms": 861.528,
+        "tasks_done_at_kill": 600,
+        "restart_to_finish_ms": 866.925,
+        "tasks_done_again": 600
+      },
+      {
+        "mode": "durable",
+        "tasks": 1200,
+        "without_kill_ms": 3995.414,
+        "tasks_done_at_kill": 600,
+        "restart_to_finish_ms": 1616.859,
+        "tasks_done_again": 4
+      },
+      {
+        "mode": "memory",
+        "tasks": 1200,
+        "without_kill_ms": 861.44,
+        "tasks_done_at_kill": 600,
+        "restart_to_finish_ms": 862.368,
+        "tasks_done_again": 600
+      },
+      {
+        "mode": "durable",
+        "tasks": 1200,
+        "without_kill_ms": 3959.704,
+        "tasks_done_at_kill": 601,
+        "restart_to_finish_ms": 1645.916,
+        "tasks_done_again": 4
+      },
+      {
+        "mode": "memory",
+        "tasks": 1200,
+        "without_kill_ms": 857.488,
+        "tasks_done_at_kill": 600,
+        "restart_to_finish_ms": 862.602,
+        "tasks_done_again": 600
+      },
+      {
+        "mode": "durable",
+        "tasks": 1200,
+        "without_kill_ms": 4090.555,
+        "tasks_done_at_kill": 603,
+        "restart_to_finish_ms": 1686.019,
+        "tasks_done_again": 6
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "order",
+  "version": 2,
+  "tasks": [
+    { "id": "reserve_stock" },
+    { "id": "check_fraud" },
+    { "id": "charge_card", "needs": ["reserve_stock", "check_fraud"] },
+    { "id": "pack_items", "needs": ["charge_card"] },
+    { "id": "send_letter", "needs": ["charge_card"] },
+    { "id": "add_points", "needs": ["charge_card"] },
+    { "id": "close_order", "needs": ["pack_items", "send_letter", "add_points"] }
+  ]
+}
