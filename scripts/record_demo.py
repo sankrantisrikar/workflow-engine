@@ -62,7 +62,7 @@ def encode(video: Path) -> None:
     subprocess.run([*quiet, "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "24",
                     "-movflags", "+faststart", str(MEDIA / "demo.mp4")], check=True)
     subprocess.run([*quiet, "-vf",
-                    "fps=2,scale=800:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=64:stats_mode=diff[p];"
+                    "fps=2,scale=720:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=64:stats_mode=diff[p];"
                     "[b][p]paletteuse=dither=none:diff_mode=rectangle", str(MEDIA / "demo.gif")], check=True)
 
 
@@ -90,8 +90,6 @@ def main() -> None:
                 page.locator("#next").hover()
                 page.wait_for_timeout(300)
                 page.locator("#next").click()
-        page.locator("#facts-title").scroll_into_view_if_needed()
-        page.wait_for_timeout(5000)
         build_replay(link, commit)
         context.close()
         browser.close()

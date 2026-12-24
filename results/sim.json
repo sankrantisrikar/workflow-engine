@@ -1,97 +1,102 @@
 {
   "boundary": {
-    "runs": 94,
+    "runs": 2341,
     "failures": [],
     "total": {
-      "commands": 10363,
+      "commands": 279474,
       "server_crashes": {
-        "add definition": 1,
-        "add run": 1,
-        "after commit": 22,
-        "append attempt_failed": 2,
-        "append lease_extended": 6,
-        "append run_completed": 1,
-        "append run_started": 1,
-        "append task_completed": 5,
-        "append task_started": 7,
-        "before commit": 22,
-        "index task": 20,
-        "unindex task": 5,
-        "update run": 1
+        "add definition": 27,
+        "add run": 40,
+        "after commit": 536,
+        "append attempt_failed": 26,
+        "append lease_extended": 132,
+        "append run_completed": 39,
+        "append run_failed": 1,
+        "append run_started": 40,
+        "append task_completed": 142,
+        "append task_started": 169,
+        "before commit": 536,
+        "index task": 469,
+        "unindex task": 144,
+        "update run": 40
       },
       "worker_crashes": 0,
       "worker_pauses": 0,
       "lost_answers": 0,
       "repeated_requests": 0,
-      "refused_stale_requests": 71,
+      "refused_stale_requests": 1937,
       "failed_attempts": {
-        "error": 179,
-        "lease_expired": 45,
-        "timeout": 46
+        "error": 4606,
+        "lease_expired": 1906,
+        "timeout": 681
       },
       "runs": {
-        "done": 88,
-        "failed": 6
+        "done": 4555,
+        "failed": 568
       },
-      "completed_tasks": 446,
-      "tasks_with_repeated_payment_requests": 203,
-      "tasks_paid": 458,
+      "completed_tasks": 18570,
+      "tasks_with_repeated_payment_requests": 5391,
+      "tasks_paid": 19320,
       "tasks_paid_twice": 0,
-      "tasks_with_a_letter": 458,
-      "tasks_with_repeated_letters": 203
+      "tasks_with_a_letter": 19320,
+      "tasks_with_repeated_letters": 5391
     }
   },
   "meta": {
-    "date": "2026-12-23T23:30:27Z",
-    "commit": "2f3d94b",
-    "uncommitted_changes": true,
+    "date": "2026-12-23T23:56:08Z",
+    "commit": "296e436",
+    "uncommitted_changes": false,
     "cpu": "Apple M4",
     "cores": 10,
     "os": "darwin/arm64",
     "go": "go1.27.5",
-    "load_average": "2.54 3.83 4.23"
+    "load_average": "5.35 5.39 4.70"
   },
   "random": {
-    "runs": 60,
+    "runs": 10000,
     "failures": [],
     "total": {
-      "commands": 6130,
+      "commands": 1045148,
       "server_crashes": {
-        "add definition": 2,
-        "add run": 3,
-        "after commit": 12,
-        "append lease_extended": 3,
-        "append run_completed": 1,
-        "append run_started": 4,
-        "append task_completed": 4,
-        "append task_started": 3,
-        "before commit": 14,
-        "index task": 15,
-        "unindex task": 4
+        "add definition": 77,
+        "add run": 329,
+        "after commit": 2140,
+        "append attempt_failed": 278,
+        "append lease_extended": 793,
+        "append run_cancelled": 9,
+        "append run_completed": 161,
+        "append run_failed": 28,
+        "append run_started": 346,
+        "append task_completed": 504,
+        "append task_started": 857,
+        "before commit": 2280,
+        "index task": 2510,
+        "unindex task": 510,
+        "update run": 178
       },
-      "worker_crashes": 220,
-      "worker_pauses": 211,
-      "lost_answers": 319,
-      "repeated_requests": 92,
-      "refused_stale_requests": 47,
+      "worker_crashes": 36262,
+      "worker_pauses": 36374,
+      "lost_answers": 51477,
+      "repeated_requests": 16540,
+      "refused_stale_requests": 6306,
       "failed_attempts": {
-        "error": 53,
-        "lease_expired": 111,
-        "timeout": 24
+        "error": 7901,
+        "lease_expired": 15188,
+        "timeout": 6420
       },
       "runs": {
-        "cancelled": 10,
-        "done": 91,
-        "failed": 16
+        "cancelled": 1483,
+        "done": 15610,
+        "failed": 3021
       },
-      "completed_tasks": 351,
-      "tasks_with_repeated_payment_requests": 97,
-      "tasks_paid": 375,
+      "completed_tasks": 60096,
+      "tasks_with_repeated_payment_requests": 14108,
+      "tasks_paid": 64685,
       "tasks_paid_twice": 0,
-      "tasks_with_a_letter": 375,
-      "tasks_with_repeated_letters": 97
+      "tasks_with_a_letter": 64685,
+      "tasks_with_repeated_letters": 14108
     }
   },
-  "scenarios": 1,
-  "seconds": 2.337311875
+  "scenarios": 20,
+  "seconds": 171.381786292
 }

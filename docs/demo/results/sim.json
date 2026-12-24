@@ -1,0 +1,97 @@
+{
+  "boundary": {
+    "runs": 94,
+    "failures": [],
+    "total": {
+      "commands": 10363,
+      "server_crashes": {
+        "add definition": 1,
+        "add run": 1,
+        "after commit": 22,
+        "append attempt_failed": 2,
+        "append lease_extended": 6,
+        "append run_completed": 1,
+        "append run_started": 1,
+        "append task_completed": 5,
+        "append task_started": 7,
+        "before commit": 22,
+        "index task": 20,
+        "unindex task": 5,
+        "update run": 1
+      },
+      "worker_crashes": 0,
+      "worker_pauses": 0,
+      "lost_answers": 0,
+      "repeated_requests": 0,
+      "refused_stale_requests": 71,
+      "failed_attempts": {
+        "error": 179,
+        "lease_expired": 45,
+        "timeout": 46
+      },
+      "runs": {
+        "done": 88,
+        "failed": 6
+      },
+      "completed_tasks": 446,
+      "tasks_with_repeated_payment_requests": 203,
+      "tasks_paid": 458,
+      "tasks_paid_twice": 0,
+      "tasks_with_a_letter": 458,
+      "tasks_with_repeated_letters": 203
+    }
+  },
+  "meta": {
+    "date": "2026-12-23T23:30:27Z",
+    "commit": "2f3d94b",
+    "uncommitted_changes": true,
+    "cpu": "Apple M4",
+    "cores": 10,
+    "os": "darwin/arm64",
+    "go": "go1.27.5",
+    "load_average": "2.54 3.83 4.23"
+  },
+  "random": {
+    "runs": 60,
+    "failures": [],
+    "total": {
+      "commands": 6130,
+      "server_crashes": {
+        "add definition": 2,
+        "add run": 3,
+        "after commit": 12,
+        "append lease_extended": 3,
+        "append run_completed": 1,
+        "append run_started": 4,
+        "append task_completed": 4,
+        "append task_started": 3,
+        "before commit": 14,
+        "index task": 15,
+        "unindex task": 4
+      },
+      "worker_crashes": 220,
+      "worker_pauses": 211,
+      "lost_answers": 319,
+      "repeated_requests": 92,
+      "refused_stale_requests": 47,
+      "failed_attempts": {
+        "error": 53,
+        "lease_expired": 111,
+        "timeout": 24
+      },
+      "runs": {
+        "cancelled": 10,
+        "done": 91,
+        "failed": 16
+      },
+      "completed_tasks": 351,
+      "tasks_with_repeated_payment_requests": 97,
+      "tasks_paid": 375,
+      "tasks_paid_twice": 0,
+      "tasks_with_a_letter": 375,
+      "tasks_with_repeated_letters": 97
+    }
+  },
+  "scenarios": 1,
+  "seconds": 2.337311875
+}
