@@ -14,7 +14,7 @@ cd workflow-engine
 make demo
 ```
 
-Needs Go 1.27, and no C compiler. Tested on macOS with Go 1.27.5. No account, no key, no other service. It starts one server and three workers as separate processes and opens a page. The bank and the post office are pretend.
+Needs Go 1.27, and no C compiler. Tested on macOS with Go 1.27.5. All tests, including the browser tests, also passed in a Linux container (arm64, 2 cores). No account, no key, no other service. It starts one server and three workers as separate processes and opens a page. The bank and the post office are pretend.
 
 ## The problem
 

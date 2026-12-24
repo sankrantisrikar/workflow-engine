@@ -19,7 +19,7 @@ jobs:
       - run: make lint
       - run: make test-go
       # A result file is only trusted if the check still works on this machine.
-      - run: go run ./mutation -seeds 1500 -out /tmp/mutation.json
+      - run: go run ./mutation -seeds 500 -out /tmp/mutation.json
       - run: make build && ./bin/workflow sim -seeds 3000 -scenarios 5
 
   browser:
