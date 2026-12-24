@@ -150,7 +150,7 @@ More: [docs/decisions.md](docs/decisions.md).
 | Command | What it runs |
 |---|---|
 | `make demo` | Server, three workers and the page |
-| `make test` | Go tests with the race detector, then the browser tests (needs Python 3.10 or newer) |
+| `make test` | Go tests with the race detector, then the browser tests (needs Python 3, tested with 3.13) |
 | `make sim` | 10,000 random runs and a crash at every write of 20 scenarios |
 | `make mutation` | Each deliberate bug against the simulator and the unit tests |
 | `make bench` | Throughput, delay and recovery |
